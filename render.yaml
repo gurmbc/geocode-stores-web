@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: address-geocoder-web
+    runtime: node
+    repo: https://github.com/gurmbc/geocode-stores-web
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
