@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地址批量转坐标</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>地址批量转坐标</h1>
+      <p class="subtitle">上传 CSV 文件，通过高德地图 API 批量查询门店地址的 GPS 坐标</p>
+    </header>
+
+    <!-- Step 1: API Key -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-number">1</span>
+        <h2>输入高德 API Key</h2>
+      </div>
+      <p class="step-desc">前往 <a href="https://console.amap.com/dev/key/app" target="_blank" rel="noopener">高德开放平台</a> 创建应用并申请 Web 服务 API Key</p>
+      <div class="input-group">
+        <input type="text" id="apiKey" placeholder="请输入高德 Web 服务 API Key" autocomplete="off" spellcheck="false">
+        <button class="btn btn-secondary" id="toggleKeyBtn" title="显示/隐藏 Key">👁</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Upload -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-number">2</span>
+        <h2>上传 CSV 文件</h2>
+      </div>
+      <p class="step-desc">CSV 文件中需包含门店地址列（如"门店地址"、"地址"、"address"等）</p>
+
+      <div class="upload-zone" id="uploadZone">
+        <div class="upload-icon">↑</div>
+        <p class="upload-text"><strong>点击上传</strong> 或拖拽文件到此处</p>
+        <p class="upload-hint">支持 .csv 文件，最大 10MB</p>
+        <input type="file" id="fileInput" accept=".csv,.txt" hidden>
+      </div>
+
+      <div id="fileInfo" class="file-info hidden">
+        <span class="file-name" id="fileName"></span>
+        <span class="file-size" id="fileSize"></span>
+        <button class="btn btn-text" id="removeFileBtn">移除</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Preview & Configure -->
+    <section class="card" id="configSection" style="display:none;">
+      <div class="step-header">
+        <span class="step-number">3</span>
+        <h2>确认配置并开始转换</h2>
+      </div>
+
+      <div class="config-row">
+        <label class="config-label">地址列：</label>
+        <select id="columnSelect" class="select"></select>
+        <span class="row-count" id="rowCount"></span>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="previewTable">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <button class="btn btn-primary btn-large" id="startBtn" disabled>
+        <span class="btn-icon">▶</span> 开始转换
+      </button>
+    </section>
+
+    <!-- Progress -->
+    <section class="card" id="progressSection" style="display:none;">
+      <div class="step-header">
+        <span class="step-number">—</span>
+        <h2>正在转换</h2>
+      </div>
+
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">准备中...</div>
+      </div>
+
+      <div class="log-area" id="logArea"></div>
+    </section>
+
+    <!-- Complete -->
+    <section class="card" id="completeSection" style="display:none;">
+      <div class="step-header">
+        <span class="step-number">✓</span>
+        <h2>转换完成</h2>
+      </div>
+
+      <div class="result-summary" id="resultSummary"></div>
+
+      <button class="btn btn-primary btn-large" id="downloadBtn">
+        <span class="btn-icon">↓</span> 下载结果 CSV
+      </button>
+      <button class="btn btn-secondary btn-large" id="resetBtn">重新开始</button>
+
+      <details class="result-details">
+        <summary>查看处理详情</summary>
+        <div id="resultLog"></div>
+      </details>
+    </section>
+
+    <!-- Error toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
