@@ -36,7 +36,13 @@ const upload = multer({
   },
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
+const publicDir = path.resolve(__dirname, 'public');
+app.use(express.static(publicDir));
+
+// Explicit index route for platforms where express.static doesn't auto-serve index.html
+app.get('/', (_req, res) => {
+  res.sendFile(path.join(publicDir, 'index.html'));
+});
 
 // --------------- cleanup old uploads ---------------
 setInterval(() => {
